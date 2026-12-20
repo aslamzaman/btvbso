@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Noto_Serif_Bengali } from "next/font/google";
+import { YouTubeEmbed } from '@next/third-parties/google';
+
 
 const bengali = Noto_Serif_Bengali({
   subsets: ["bengali", "latin"],
@@ -35,7 +37,7 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2.5">
             <Image
-              src="/assets/round_logo.png"
+              src="/assets/logo-1.png"
               alt="Logo"
               width={40}
               height={40}
@@ -52,11 +54,10 @@ export default function Home() {
               <Link
                 key={item.label}
                 href={item.href}
-                className={`rounded-md px-3 py-2 transition-colors ${
-                  index === 0
+                className={`rounded-md px-3 py-2 transition-colors ${index === 0
                     ? "bg-emerald-50 text-emerald-700"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                }`}
+                  }`}
               >
                 {item.label}
               </Link>
@@ -66,21 +67,13 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="border-b border-slate-200 bg-slate-900">
-          <div className="relative mx-auto w-full max-w-6xl overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <section id="top" className="relative isolate overflow-hidden border-b border-slate-200 bg-[url(/assets/banner.png)] bg-center bg-no-repeat bg-cover">
+          <div className="relative mx-auto w-full max-w-6xl overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-40 [background:radial-gradient(circle_at_15%_20%,#10b981_0,transparent_40%),radial-gradient(circle_at_85%_75%,#0ea5e9_0,transparent_40%)]"
+              className="pointer-events-none absolute inset-0"
             />
             <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-              <Image
-                src="/assets/round_logo.png"
-                alt="Logo"
-                width={112}
-                height={112}
-                priority
-                className="h-20 w-20 drop-shadow-lg sm:h-24 sm:w-24"
-              />
               <h1
                 className={`${bengali.className} mt-6 text-balance text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl`}
               >
@@ -244,8 +237,30 @@ export default function Home() {
               </Link>
             </div>
           </section>
+
+
+
+          <section className="w-full flex justify-center">
+            <div className="w-9/12 mx-auto p-4">
+        
+              <YouTubeEmbed
+                videoid="Es4VLsbxH34"
+                height={400}
+                params="controls=1"
+              />
+              </div>
+             
+          </section>
+
+
+
         </div>
       </main>
+
+
+
+
+
 
       <footer className={`${bengali.className} bg-slate-950 text-slate-300`}>
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
