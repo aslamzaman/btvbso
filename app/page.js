@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Noto_Serif_Bengali } from "next/font/google";
 import { YouTubeEmbed } from '@next/third-parties/google';
+import SignIn from "@/components/SignIn";
 
 
 const bengali = Noto_Serif_Bengali({
@@ -91,14 +92,25 @@ export default function Home() {
 
           <div className="absolute w-full bottom-px">
 
-            <div className=" w-full bottom-px flex justify-between">
-              <div className="w-[200px] h-[200px] bg-no-repeat bg-cover bg-center bg-[url(/assets/jamal.png)]"></div>
-              <div className="w-[200px] h-[200px] bg-no-repeat bg-cover bg-center bg-[url(/assets/ibrahim.png)]"></div>
+            <div className="w-full bottom-px flex justify-between">
+              <div className="w-[200px] h-[200px] lg:w-[250px] lg:h-[250px] flex flex-col items-center text-center justify-between bg-no-repeat bg-cover bg-center bg-[url(/assets/jamal.png)]">
+                <div></div>
+                <div className={`${bengali.className} w-full py-1 flex flex-col items-center text-center bg-linear-to-b from-cyan-500 to-blue-800 rounded-t-full`}>
+                  <h2 className="text-base text-yellow-300">প্রযোজনা</h2>
+                  <p className="text-lg font-bold text-white leading-4">জামাল উদ্দিন ফরহাদ</p>
+                </div>
+              </div>
+              <div className="w-[200px] h-[200px] lg:w-[250px] lg:h-[250px] flex flex-col items-center text-center justify-between bg-no-repeat bg-cover bg-center bg-[url(/assets/ibrahim.png)]">
+              <div></div>
+                <div className={`${bengali.className} w-full py-1 flex flex-col items-center text-center bg-linear-to-b from-cyan-500 to-blue-800 rounded-t-full`}>
+                  <h2 className="text-base text-yellow-300">গবেষণা ও উপস্থাপনা</h2>
+                  <p className="text-lg font-bold text-white leading-4">ড. মুহাম্মদ ইব্রাহীম</p>
+                </div>
+              </div>
             </div>
           </div>
 
-
-          <div className="absolute w-full bottom-[20px] flex flex-col items-center text-center">
+          <div className="absolute w-full bottom-[50px] lg:bottom-[20px] flex flex-col items-center text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/register"
@@ -168,16 +180,13 @@ export default function Home() {
                     Student Portal
                   </p>
                 </div>
-              </div>
-
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                NID ও মোবাইল দিয়ে সাইন ইন করুন। প্রোফাইল যাচাই করুন। বিটিভি অফিসিয়াল ফর্ম প্রিন্ট নিন এবং
-                অংশগ্রহণের দিন সঙ্গে আনুন।
-              </p>
-              <hr className="my-5 border-slate-200" />
+              </div>   
+              <SignIn />
+              <hr className="my-4 border-slate-200" />
+              <h1 className="text-lg font-bold text-slate-900">নির্দেশাবলী / Instructions</h1>
               <ul className="space-y-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
                 {[
-                  "একটি A4 কাগজের এপিঠ-ওপিঠ প্রিন্ট করে ইএফটিন ফর্ম প্রিন্ট করুন",
+                  "একটি A4 কাগজের এপিঠ-ওপিঠ প্রিন্ট করে ইএফটিন ফর্ম প্রিন্ট করুন এবং অংশগ্রহণের দিন সঙ্গে আনুন।",
                   "নিজের তথ্য গুলি ভালো করে দেখো ও মিলিয়ে নিন।",
                   "স্কুল/কলেজের ড্রেস পরিধান করবেন না।",
                   "ধব ধবে সাদা ড্রেস পরিহার করুন।",

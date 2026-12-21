@@ -46,3 +46,19 @@ export const memberSchema = (data = []) => {
         createdAt: new Date().toISOString()
     };
 };
+
+
+export const signInSchema = (data = []) => {
+    if (!Array.isArray(data) || data.length < 2) {
+        throw new Error("Data array of at least 2 elements");
+    }
+    const [       
+        nid,
+        mobile
+    ] = data;
+
+    return {       
+        nid: nid.toString(),
+        mobile: mobile.toString()
+    };
+};

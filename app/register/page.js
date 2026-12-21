@@ -69,96 +69,10 @@ export default function Home() {
 
       <main>
         <div className="w-full max-w-6xl mx-auto my-10">
-          <h4 className="text-md text-gray-600 text-start uppercase">Student Registration</h4>
-          <h1 className={`${bengali.className} w-full text-3xl text-blue-600 font-bold text-start`}>শিক্ষার্থী নিবন্ধন</h1>
-          <h4 className="text-sm text-gray-600 text-start uppercase">Student Registration Form</h4>
-
-          <p className={`${bengali.className} text-sm leading-12`}>প্রদত্ত তথ্য অবশ্যই সঠিক হতে হবে। তাই, 'রেজিস্টার' (Register) বোতামে ক্লিক করার আগে অনুগ্রহ করে সবকিছু সতর্কতার সাথে দেখে নিন।</p>
-          <hr className="mt-4 border border-blue-200" />
+          <Add />
         </div>
-
-        <div className="w-full max-w-6xl mx-auto grid grid-cols-2 gap-4">
-
-
-        <Add />
-
-          
-          <div>জমা দিলে আপনি তথ্যের সত্যতা নিশ্চিত করছেন। আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন করুন</div>
-          <div>নিবন্ধন সম্পন্ন করুন</div>
-
-
-        </div>
-
-
-
       </main>
 
-
-
-
-
-
-      <footer className={`${bengali.className} bg-slate-950 text-slate-300`}>
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-          <div>
-            <div className="flex items-center gap-2">
-              <Image
-                src="/assets/round_logo.png"
-                alt="Logo"
-                width={32}
-                height={32}
-                className="h-8 w-8"
-              />
-              <h3 className="text-lg font-bold text-white">বিজ্ঞান সাধারণ ও অসাধারণ</h3>
-            </div>
-            <p className="mt-1 text-xs uppercase tracking-[0.16em] text-emerald-400">
-              Biggan Sadharon O Osadharon
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              বাংলাদেশ টেলিভিশনের বিজ্ঞানভিত্তিক কুইজ অনুষ্ঠান। শিক্ষার্থীদের জন্য নিবন্ধন, যাচাই,
-              শর্টলিস্ট ও অফিসিয়াল ফরম।
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-emerald-400">
-              দ্রুত লিংক / Links
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm">
-              {[
-                "হোম / Home",
-                "পর্ব / Episodes",
-                "শর্টলিস্ট / Shortlist",
-                "সাইন ইন / Sign in",
-              ].map((item) => (
-                <li key={item}>
-                  <Link href="/" className="text-slate-300 transition-colors hover:text-white">
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-emerald-400">
-              যোগাযোগ / Contact
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-400">
-              <li>বাংলাদেশ টেলিভিশন, রামপুরা, ঢাকা-১২১৯</li>
-              <li>ফোন / Phone: ০৯৬১২-৩৩৩৪৪৪</li>
-              <li>ইমেইল / Email: quiz@btv.gov.bd</li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-slate-800">
-          <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8">
-            <p>© 2026 Bangladesh Television. All rights reserved.</p>
-            <p>বাংলাদেশ টেলিভিশন · বিটিভি কুইজ পোর্টাল</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
