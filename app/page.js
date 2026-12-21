@@ -33,9 +33,9 @@ function SectionHeading({ bn, en }) {
 export default function Home() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-3">
             <Image
               src="/assets/logo-1.png"
               alt="Logo"
@@ -44,7 +44,7 @@ export default function Home() {
               className="h-9 w-9 shrink-0"
             />
             <span
-              className={`${bengali.className} text-base font-bold leading-tight text-slate-900 sm:text-lg`}
+              className={`${bengali.className} text-base font-bold leading-tight tracking-tight text-slate-900 sm:text-lg`}
             >
               বিজ্ঞান সাধারণ ও অসাধারণ
             </span>
@@ -54,9 +54,9 @@ export default function Home() {
               <Link
                 key={item.label}
                 href={item.href}
-                className={`rounded-md px-3 py-2 transition-colors ${index === 0
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                className={`rounded-lg px-3.5 py-2.5 transition-colors duration-200 ${index === 0
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
               >
                 {item.label}
@@ -67,45 +67,64 @@ export default function Home() {
       </header>
 
       <main>
-        <section id="top" className="relative isolate overflow-hidden border-b border-slate-200 bg-[url(/assets/banner.png)] bg-center bg-no-repeat bg-cover">
+        <section id="top" className="relative h-[425px] isolate overflow-hidden border-b border-slate-200 bg-[url(/assets/banner.jpeg)] bg-center bg-no-repeat bg-cover">
           <div className="relative mx-auto w-full max-w-6xl overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/40 to-transparent"
             />
-            <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+
+            <div className="absolute inset-x-4 top-14 max-sm:top-10 z-10 mx-auto flex max-w-4xl flex-col items-center text-center leading-none">
               <h1
-                className={`${bengali.className} mt-6 text-balance text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl`}
+                className={`${bengali.className} text-balance text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl`}
               >
                 বিজ্ঞান সাধারণ ও অসাধারণ
               </h1>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300 sm:text-sm">
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.24em] text-emerald-300 sm:text-sm">
                 Biggan Sadharon O Osadharon
               </p>
-              <p className={`${bengali.className} mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg`}>
-                বাংলাদেশের একটি জনপ্রিয় কুইজ প্রতিযোগিতার অনুষ্ঠান
-              </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/"
-                  className="rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/40 transition-colors hover:bg-emerald-400 sm:text-base"
-                >
-                  Register
-                </Link>
-                <Link
-                  href="/"
-                  className={`${bengali.className} rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:text-base`}
-                >
-                  শর্টলিস্ট দেখুন
-                </Link>
-              </div>
+            </div>
+
+          </div>
+
+
+
+          <div className="absolute w-full bottom-px">
+
+            <div className=" w-full bottom-px flex justify-between">
+              <div className="w-[200px] h-[200px] bg-no-repeat bg-cover bg-center bg-[url(/assets/jamal.png)]"></div>
+              <div className="w-[200px] h-[200px] bg-no-repeat bg-cover bg-center bg-[url(/assets/ibrahim.png)]"></div>
             </div>
           </div>
+
+
+          <div className="absolute w-full bottom-[20px] flex flex-col items-center text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/register"
+                className="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-400 sm:text-base"
+              >
+                Register
+              </Link>
+              <Link
+                href="/"
+                className={`${bengali.className} rounded-xl border border-white/40 bg-slate-950/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-slate-950/40 sm:text-base`}
+              >
+                শর্টলিস্ট দেখুন
+              </Link>
+            </div>
+          </div>
+
+
         </section>
+
+
+
+
 
         <div className="mx-auto w-full max-w-6xl space-y-14 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <section className={`${bengali.className} grid grid-cols-1 gap-6 lg:grid-cols-2`}>
-            <article className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <article className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm shadow-slate-900/5 transition-shadow duration-200 hover:shadow-md sm:p-8">
               <div className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
@@ -136,7 +155,7 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <article className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm shadow-slate-900/5 transition-shadow duration-200 hover:shadow-md sm:p-8">
               <div className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
@@ -199,7 +218,7 @@ export default function Home() {
               ].map((item) => (
                 <div
                   key={item.step}
-                  className={`${bengali.className} flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:p-7`}
+                  className={`${bengali.className} flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm shadow-slate-900/5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-7`}
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-base font-bold text-white">
                     {item.step}
@@ -212,7 +231,7 @@ export default function Home() {
           </section>
 
           <section
-            className={`${bengali.className} flex flex-col items-center justify-between gap-6 rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-900 px-6 py-8 text-center shadow-lg sm:px-10 md:flex-row md:text-left`}
+            className={`${bengali.className} flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/10 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-900 px-6 py-8 text-center shadow-xl shadow-slate-900/10 sm:px-10 md:flex-row md:text-left`}
           >
             <div>
               <h2 className="text-xl font-bold text-white sm:text-2xl">
@@ -242,14 +261,15 @@ export default function Home() {
 
           <section className="w-full flex justify-center">
             <div className="w-9/12 mx-auto p-4">
-        
+
               <YouTubeEmbed
                 videoid="Es4VLsbxH34"
                 height={400}
+                width="100%"
                 params="controls=1"
               />
-              </div>
-             
+            </div>
+
           </section>
 
 
