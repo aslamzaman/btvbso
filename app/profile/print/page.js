@@ -112,18 +112,18 @@ const PrintPreview = () => {
       <div className="flex flex-col items-center gap-8 print:gap-0">
 
         <Sheet src="/assets/Page_01.jpg">
-          <TextLine value={data.nameBangla} width="447px" left="340px" top="156px" />
-          <TextLine value={data.nicNameBangla} width="422px" left="365px" top="180px" />
-          <TextLine value={data.nid} width="405px" left="380px" top="212px" />
-          <TextLine value={data.presentAddress} width="566px" left="220px" top="238px" />
-          <TextLine value={data.permanentAddress} width="580px" left="205px" top="262px" />
-          <TextLine value={data.mobile} width="160px" left="205px" top="287px" />
-          <TextLine value={data.email} width="295px" left="490px" top="287px" />
-          <BoxValue value={data.bankAccountNumber} left="260px" top="506px" width="389px" />
-          <TextLine value={data.bankAccountName} width="450px" left="325px" top="552px" />
-          <TextLine value={data.bankName} width="330px" left="170px" top="598px" />
-          <TextLine value={data.branchName} width="275px" left="500px" top="603px" />
-          <BoxValue value={data.routingNumber} left="261px" top="659px" width="245px" />
+          <TextLine value={data?.nameBangla} width="447px" left="340px" top="156px" />
+          <TextLine value={data?.nicNameBangla} width="422px" left="365px" top="180px" />
+          <TextLine value={data?.nid} width="405px" left="380px" top="212px" />
+          <TextLine value={data?.presentAddress} width="566px" left="220px" top="238px" />
+          <TextLine value={data?.permanentAddress} width="580px" left="205px" top="262px" />
+          <TextLine value={data?.mobile} width="160px" left="205px" top="287px" />
+          <TextLine value={data?.email} width="295px" left="490px" top="287px" />
+          <BoxValue value={data?.bankAccountNumber} left="260px" top="506px" width="389px" />
+          <TextLine value={data?.bankAccountName} width="450px" left="325px" top="552px" />
+          <TextLine value={data?.bankName} width="330px" left="170px" top="598px" />
+          <TextLine value={data?.branchName} width="275px" left="500px" top="603px" />
+          <BoxValue value={data?.routingNumber} left="261px" top="659px" width="245px" />
         </Sheet>
 <Sheet src="/assets/Page_02.jpg"></Sheet>
 
