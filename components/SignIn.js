@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import {getDataFromFirebase } from "@/libs/firebaseFunction";
+import { getDataFromFirebase } from "@/libs/firebaseFunction";
 import { signInSchema } from "@/libs/Schema";
 import { useRouter } from "next/navigation";
 
@@ -45,16 +45,12 @@ const SignIn = () => {
     const saveHandler = async (e) => {
         e.preventDefault();
         try {
-            const arrayObject = [
-                nid,
-                mobile
-            ];
-
             const data = await getDataFromFirebase("registration");
             const findData = data.find(item => item.nid === nid && item.mobile === mobile);
-            console.log("Data saved successfully:", findData);
+            console.log("Data get successfully:", findData);
             if (findData) {
                 setMsg("সাইন ইন সফল হয়েছে।");
+                sessionStorage.setItem("memberData", JSON.stringify(findData));
                 router.push("/");
                 // router.push(`/profile/${findData.id}`);
             } else {

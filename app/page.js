@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Noto_Serif_Bengali } from "next/font/google";
 import { YouTubeEmbed } from '@next/third-parties/google';
 import SignIn from "@/components/SignIn";
-
+import RegisterButton from "@/components/RegisterButton";
 
 const bengali = Noto_Serif_Bengali({
   subsets: ["bengali", "latin"],
@@ -112,18 +112,8 @@ export default function Home() {
 
           <div className="absolute w-full bottom-[50px] lg:bottom-[20px] flex flex-col items-center text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/register"
-                className="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-400 sm:text-base"
-              >
-                Register
-              </Link>
-              <Link
-                href="/"
-                className={`${bengali.className} rounded-xl border border-white/40 bg-slate-950/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-slate-950/40 sm:text-base`}
-              >
-                শর্টলিস্ট দেখুন
-              </Link>
+<RegisterButton />
+
             </div>
           </div>
 

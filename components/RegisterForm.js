@@ -21,14 +21,7 @@ const TextEn = ({ Title, Id, Change, Value, Chr }) => {
     )
 }
 
-const TextBn = ({ Title, Id, Change, Value, Chr }) => {
-    return (
-        <div className={`${bengali.className} w-full flex flex-col items-start`}>
-            <label className='text-xs font-semibold mb-1 opacity-50' htmlFor={Id}>{Title}</label>
-            <input onChange={Change} value={Value} type="text" id={Id} name={Id} required className="w-full px-2 py-1.5 text-gray-600 ring-1 focus:ring-4 ring-blue-300 outline-none rounded duration-300" maxLength={Chr} />
-        </div>
-    )
-}
+
 
 const BtnSubmit = ({ Title, Class }) => {
     return (
