@@ -1,8 +1,7 @@
 "use client";
 import React, { useState } from "react";
-import Link from "next/link";
+
 import { getDataFromFirebase } from "@/libs/firebaseFunction";
-import { signInSchema } from "@/libs/Schema";
 import { useRouter } from "next/navigation";
 
 
@@ -57,7 +56,6 @@ const SignIn = () => {
         <>
             <p className="text-sm mt-2 text-blue-700">{msg}</p>
             <form onSubmit={saveHandler} className="py-4">
-                {/* Adjust Chr props to change maximum allowed character lengths */}
                 <div className="grid grid-cols-2 gap-4">
                     <TextEn Title="Mobile Number" Id="mobile" Change={(e) => setMobile(e.target.value)} Value={mobile} Chr={50} />
                     <TextEn Title="NID (National ID)" Id="nid" Change={(e) => setNid(e.target.value)} Value={nid} Chr={50} />

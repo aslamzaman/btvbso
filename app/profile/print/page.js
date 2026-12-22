@@ -22,7 +22,7 @@ const SHEET_STYLE = {
 
 const Sheet = ({ src, children }) => {
   return (
-    <div className="sheet relative mx-auto overflow-hidden bg-white shadow-lg print:shadow-none print:w-[210mm] h-[296mm]" style={SHEET_STYLE}>
+    <div className="sheet relative mx-auto overflow-hidden bg-white shadow-lg print:shadow-none print:w-[210mm] h-[297mm]" style={SHEET_STYLE}>
       <Image src={src} width={2480} height={3508} alt="Form 1" className="absolute inset-0 h-full w-full object-cover" />
       {children}
     </div>
@@ -31,7 +31,7 @@ const Sheet = ({ src, children }) => {
 
 
 const BoxValue = ({ value, left, top, width }) => {
-  const freshValue = String(value).replace(/\D/g, "");
+  const freshValue = String(value ?? "").replace(/\D/g, "");
   const splitValue = freshValue.split("");
   return (
     <div className="absolute flex flex-row justify-between" style={{ width, left, top }} >
@@ -52,19 +52,21 @@ const TextLine = ({ value, width, left, top }) => {
 }
 
 
-const loadData = () => {
-  try {
-    const value = sessionStorage.getItem("memberData");
-    return value ? JSON.parse(value) : null; 
-  } catch (error) {
-    console.error("Error reading member data:", error);
-  }
-}
-
-const data = loadData();
-
-
 const PrintPreview = () => {
+  const [data, setData] = useState(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      const value = sessionStorage.getItem("memberData");
+      setData(value ? JSON.parse(value) : null);
+    } catch (error) {
+      console.error("Error reading member data:", error);
+      setData(null);
+    } finally {
+      setReady(true);
+    }
+  }, []);
 
   const handlePrint = async () => {
     if (document.fonts && document.fonts.ready) {
@@ -72,6 +74,20 @@ const PrintPreview = () => {
     }
     window.print();
   };
+
+  if (!ready) return null;
+
+  if (!data) {
+    return (
+      <div className={`${bengali.className} mx-4 my-10 rounded-md border-2 border-gray-300 bg-white p-6 text-center shadow-md`}>
+        <h2 className="text-2xl font-bold text-blue-600">No profile data found</h2>
+        <p className="mt-2 text-sm text-slate-600">Please sign in first.</p>
+        <Link href="/" className="inline-block bg-blue-600 hover:bg-blue-800 text-white mt-4 px-4 py-2 font-semibold rounded-md">
+          Sign In
+        </Link>
+      </div>
+    );
+  }
 
 
   return (
