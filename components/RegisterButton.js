@@ -46,7 +46,6 @@ const RegisterButton = () => {
         return (
             <>
                 <div className="p-4">
-                    gdfgdrgdfg
                     <form onSubmit={saveHandler}>
                         <div className="grid grid-cols-2 gap-4">
                             <BtnSubmit Title="Register" Class="bg-blue-600 hover:bg-blue-800 text-white" />

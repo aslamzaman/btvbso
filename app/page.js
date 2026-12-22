@@ -101,7 +101,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="w-[200px] h-[200px] lg:w-[250px] lg:h-[250px] flex flex-col items-center text-center justify-between bg-no-repeat bg-cover bg-center bg-[url(/assets/ibrahim.png)]">
-              <div></div>
+                <div></div>
                 <div className={`${bengali.className} w-full py-1 flex flex-col items-center text-center bg-linear-to-b from-cyan-500 to-blue-800 rounded-t-full`}>
                   <h2 className="text-base text-yellow-300">গবেষণা ও উপস্থাপনা</h2>
                   <p className="text-lg font-bold text-white leading-4">ড. মুহাম্মদ ইব্রাহীম</p>
@@ -112,8 +112,7 @@ export default function Home() {
 
           <div className="absolute w-full bottom-[50px] lg:bottom-[20px] flex flex-col items-center text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
-<RegisterButton />
-
+              <RegisterButton />
             </div>
           </div>
 
@@ -145,13 +144,17 @@ export default function Home() {
                 তারিখ: ২০২৬-১২-২০
               </p>
               <hr className="my-5 border-slate-200" />
-              <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                <span className="font-bold text-slate-900">'বিজ্ঞান সাধারণ ও অসাধারণ'</span> নামে বাংলাদেশ
-                টেলিভিশনের একটি জনপ্রিয় কুইজ প্রতিযোগিতার জন্য ২৫/৩০ জন ছেলে-মেয়ের নিম্নলিখিত তথ্য
-                গুলি দরকার হয়। এই তথ্যগুলি দ্বারা একটি নির্ধারিত ফর্ম পুরণ করতে হয়। এছাড়া প্রতি
-                অনুষ্ঠানের আগে একটি নোটিশ দিতে হয়। যারা আগ্রহী তারা যেন ফর্ম পূরণ করে আবেদন করে।
-                এছাড়া, সপ্রচারিত অনুষ্ঠান গুলি বাংলাদেশ টেলিভিশনে এবং ইউটিউব এ পাবলিশ হয়।
+              <p className="py-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+
+                বাংলাদেশ টেলিভিশনের (বিটিভি) জনপ্রিয় কুইজ প্রতিযোগিতা <span className="font-bold text-slate-900">'বিজ্ঞান সাধারণ ও অসাধারণ'</span>-এর আসন্ন পর্বগুলোর জন্য মাধ্যমিক ও উচ্চ মাধ্যমিক পর্যায়ে ২৫ থেকে ৩০ জন অংশগ্রহণকারীর (ছেলে ও মেয়ে) প্রাথমিক তথ্য সংগ্রহ করা হচ্ছে। সংগৃহীত তথ্যের ভিত্তিতে নির্ধারিত আবেদন ফর্ম পূরণ করা হবে।
               </p>
+              <ul class="list-disc">         
+                  <li>আবেদনের আহ্বান: আগ্রহী শিক্ষার্থীদের নির্ধারিত ফর্ম পূরণ করে যথাসময়ে আবেদন করার জন্য অনুরোধ করা হচ্ছে।</li>
+
+                  <li>পর্বভিত্তিক বিজ্ঞপ্তি: প্রতিটি রেকর্ডিং/অনুষ্ঠানের পূর্বে আলাদা নোটিশের মাধ্যমে সময়সূচি ও অন্যান্য নির্দেশনা জানানো হবে।</li>
+
+                  <li>সম্প্রচার মাধ্যম: নির্বাচিত ও ধারণকৃত অনুষ্ঠানগুলো বাংলাদেশ টেলিভিশন (BTV)-এ সম্প্রচারের পাশাপাশি YouTube-এ প্রকাশ করা হবে।</li>
+              </ul>
               <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold leading-relaxed text-emerald-800 sm:text-base">
                 আগামী ২০২৬-১২-২১ তারিখ সকাল ১০.০০ টায় সকল অংশগ্রহণকারীকে উপস্থিত থাকার জন্য অনুরোধ করা হলো।
               </div>
@@ -170,19 +173,19 @@ export default function Home() {
                     Student Portal
                   </p>
                 </div>
-              </div>   
+              </div>
               <SignIn />
               <hr className="my-4 border-slate-200" />
               <h1 className="text-lg font-bold text-slate-900">নির্দেশাবলী / Instructions</h1>
               <ul className="space-y-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
                 {[
-                  "একটি A4 কাগজের এপিঠ-ওপিঠ প্রিন্ট করে ইএফটিন ফর্ম প্রিন্ট করুন এবং অংশগ্রহণের দিন সঙ্গে আনুন।",
-                  "নিজের তথ্য গুলি ভালো করে দেখো ও মিলিয়ে নিন।",
-                  "স্কুল/কলেজের ড্রেস পরিধান করবেন না।",
-                  "ধব ধবে সাদা ড্রেস পরিহার করুন।",
-                  "রেকর্ডিং এর সময় মুখের উপর কোনো কাপড়ের আচ্ছাদন করবেন না।",
-                  "এটি একটি জাতীয় অনুষ্ঠান। তাই পোশাক দেশীয় সার্বজনীন হওয়া বাঞ্চনীয়।",
-                  "দ্বিতীয় পর্ব রেকর্ডিং এ প্রথম পর্বের পোশাক পরিধান থেকে বিরত থাকুন। এজন্য একাধিক পোশাক সঙ্গে আনার জন্য অনুরোধ করা হলো।",
+                  "ফর্ম প্রিন্ট ও সংরক্ষণ: EFTN ফর্মটি একটি A4 সাইজের কাগজের উভয় পৃষ্ঠায় (এপিঠ-ওপিঠ) প্রিন্ট করুন এবং অংশগ্রহণের দিন অবশ্যই সঙ্গে আনুন।",
+                  "তথ্য যাচাই: প্রিন্টের পূর্বে আপনার ব্যক্তিগত তথ্যগুলো ভালোভাবে যাচাই করে নিশ্চিত হয়ে নিন।",
+                  "এটি একটি জাতীয় অনুষ্ঠান; তাই পোশাক দেশীয় ও সার্বজনীন হওয়া বাঞ্ছনীয়।",
+                  "স্কুল বা কলেজের নির্ধারিত পোশাক (ইউনিফর্ম) পরিধান করবেন না।",
+                  "ধবধবে সাদা পোশাক পরিহার করুন।",
+                  "দ্বিতীয় পর্বের রেকর্ডিংয়ে প্রথম পর্বের পোশাক পুনরায় পরিধান করবেন না। এ কারণে একাধিক পোশাক সঙ্গে রাখার জন্য অনুরোধ করা হলো।",
+                  "রেকর্ডিং সংক্রান্ত সতর্কতা: রেকর্ডিং চলাকালীন মুখের ওপর কোনো ধরনের কাপড় বা আচ্ছাদন রাখবেন না।",
                 ].map((item) => (
                   <li key={item} className="flex gap-3">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
@@ -241,18 +244,7 @@ export default function Home() {
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/"
-                className="rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/40 transition-colors hover:bg-emerald-400 sm:text-base"
-              >
-                Register
-              </Link>
-              <Link
-                href="/"
-                className={`${bengali.className} rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:text-base`}
-              >
-                শর্টলিস্ট দেখুন
-              </Link>
+              <RegisterButton />
             </div>
           </section>
 
@@ -286,11 +278,11 @@ export default function Home() {
           <div>
             <div className="flex items-center gap-2">
               <Image
-                src="/assets/round_logo.png"
+                src="/assets/logo-1.png"
                 alt="Logo"
                 width={32}
                 height={32}
-                className="h-8 w-8"
+                className="h-8 w-8 rounded-full"
               />
               <h3 className="text-lg font-bold text-white">বিজ্ঞান সাধারণ ও অসাধারণ</h3>
             </div>
@@ -298,7 +290,7 @@ export default function Home() {
               Biggan Sadharon O Osadharon
             </p>
             <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              বাংলাদেশ টেলিভিশনের বিজ্ঞানভিত্তিক কুইজ অনুষ্ঠান। শিক্ষার্থীদের জন্য নিবন্ধন, যাচাই,
+              বাংলাদেশ টেলিভিশনের বিজ্ঞানভিত্তিক সাপ্তাহিক কুইজ অনুষ্ঠান। শিক্ষার্থীদের জন্য নিবন্ধন, যাচাই,
               শর্টলিস্ট ও অফিসিয়াল ফরম।
             </p>
           </div>
@@ -329,8 +321,8 @@ export default function Home() {
             </h3>
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-400">
               <li>বাংলাদেশ টেলিভিশন, রামপুরা, ঢাকা-১২১৯</li>
-              <li>ফোন / Phone: ০৯৬১২-৩৩৩৪৪৪</li>
-              <li>ইমেইল / Email: quiz@btv.gov.bd</li>
+              <li>ফোন / Phone: 01715752713</li>
+              <li>ইমেইল / Email: mofizulcmes@gmail.com</li>
             </ul>
           </div>
         </div>
