@@ -100,6 +100,8 @@ export const getSingleDataFromFirebase = async (collectionName, id) => {
                 id: docSnapshot.id,
                 ...docSnapshot.data(),
             };
+
+            await idbStorageSetItem(catcheKey, data);
             console.log("Data from firestore:");
             return data;
         } else {
@@ -181,25 +183,6 @@ export const deleteDataFromFirebase = async (collectionName, id) => {
 };
 
 
-
-/**
- * Add data to custom id
- * @param {String} collectionName -collection name
- * @param {String} id - Unique id
- * @param {Object} data - Object 
- * @returns 
- */
-export const addDataToFirebaseWithCustomId = async (collectionName, id, data) => {
-    try {
-        const collectionRef = collection(db, collectionName);
-        const refDoc = doc(collectionRef, id);
-        await setDoc(refDoc, data);
-        return `Data updated successfully. Updated Id : ${id}`;
-    } catch (err) {
-        console.error('Error adding document: ', err);
-        return "Data updating error!";
-    }
-};
 
 
 
