@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { profileFields } from "@/libs/memberData";
-import { createMember, getAllMembers } from "@/libs/memberCrud";
+import { createMember, findMemberByCredentials } from "@/libs/memberCrud";
 
 const requiredFields = new Set(["nameEnglish", "nameBangla", "nid", "mobile"]);
 
@@ -47,19 +47,14 @@ export default function RegistrationForm() {
     setIsSubmitting(true);
 
     try {
-      // Do not allow the same NID or Mobile Number to register twice.
-      const members = await getAllMembers();
-      const list = Array.isArray(members) ? members : [];
-      const duplicate = list.find(
-        (item) =>
-          item.nid?.toString().trim() === trimmed.nid ||
-          item.mobile?.toString().trim() === trimmed.mobile
+      // If this Mobile Number and NID are already registered, go back home.
+      const existingMember = await findMemberByCredentials(
+        trimmed.nid,
+        trimmed.mobile
       );
 
-      if (duplicate) {
-        setError(
-          "This NID or Mobile Number is already registered. Please sign in instead."
-        );
+      if (existingMember) {
+        router.push("/");
         return;
       }
 
