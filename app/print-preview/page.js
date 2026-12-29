@@ -12,10 +12,10 @@ const textFields = [
   { key: "nameEnglish", left: 46.5, top: 15.62, width: 50 },
   { key: "nicNameEnglish", left: 48, top: 17.87, width: 60 },
   { key: "nid", left: 45, top: 20.42, width: 48 },
-  { key: "presentAddress", left: 28.2, top: 22.79, width: 50 },
-  { key: "permanentAddress", left: 26.7, top: 25.02, width: 90 },
+  { key: "presentAddress", left: 28.2, top: 22.79, width: 50, size: "3.5mm" },
+  { key: "permanentAddress", left: 26.7, top: 25.02, width: 90, size: "3.5mm"  },
   { key: "mobile", left: 30.4, top: 27.22, width: 26 },
-  { key: "email", left: 63.3, top: 27.22, width: 20.5, size: "2.6mm" },
+  { key: "email", left: 63.3, top: 27.22, width: 20.5 },
   { key: "bankAccountName", left: 48.5, top: 50.72, width: 30 },
   { key: "bankName", left: 22.5, top: 55.17, width: 33 },
   { key: "branchName", left: 63.0, top: 55.17, width: 21 },
@@ -23,14 +23,14 @@ const textFields = [
 
 // Boxed fields on page 1. Each box holds one character.
 const boxedFields = [
-  { key: "bankAccountNumber", left: 31.4, top: 44.45, width: 59.0, height: 3.4, boxes: 16 },
+  { key: "bankAccountNumber", left: 31.4, top: 44.70, width: 59.0, height: 3.4, boxes: 16 },
   { key: "routingNumber", left: 31.75, top: 57.85, width: 32.8, height: 3.7, boxes: 9 },
 ];
 
 const valueStyle = {
   position: "absolute",
   transform: "translateY(-85%)",
-  fontSize: "3.25mm",
+  fontSize: "4mm",
   lineHeight: 1.2,
   color: "#0f172a",
   whiteSpace: "nowrap",
@@ -140,7 +140,7 @@ export default function PrintPreviewPage() {
                   <span
                     key={index}
                     className="flex flex-1 items-center justify-center"
-                    style={{ fontSize: "4.00mm", lineHeight: 1, color: "#0f172a" }}
+                    style={{ fontSize: "5.00mm", lineHeight: 1, color: "#0f172a" }}
                   >
                     {value[index] || ""}
                   </span>
