@@ -25,13 +25,14 @@ export default function ProfileView() {
         return;
       }
 
-      // Load all registrations, then find the member with this Mobile Number and NID Number.
       const members = await getDataFromFirebase(membersCollection);
       const list = Array.isArray(members) ? members : [];
+      console.log(list)
+
       const member = list.find(
         (item) =>
           item.mobile?.toString().trim() === mobile &&
-          item.nid?.toString().trim() === nid
+        item.nid?.toString().trim() === nid
       );
 
       if (isCancelled) return;

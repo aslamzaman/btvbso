@@ -53,7 +53,6 @@ export const getDataFromFirebase = async (collectionName) => {
     try {
         const maxCacheAge = 2 * 60 * 60 * 1000; // 2 hour
         const idbStorageData = await idbStorageGetItem(collectionName, maxCacheAge);
-
         if (idbStorageData) {
             console.log("Data from IndexDB:", collectionName);
             return idbStorageData;

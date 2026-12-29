@@ -39,7 +39,7 @@ const valueStyle = {
 
 const Page = ({ children, background, first = false, className = "" }) => (
   <div
-    className={`relative overflow-hidden bg-white shadow-md print:shadow-none ${className}`}
+    className={`print-page relative overflow-hidden bg-white shadow-md ${className}`}
     style={{ width: "210mm", height: "297mm" }}
   >
     <Image
@@ -89,15 +89,7 @@ export default function PrintPreviewPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-200">
-      <style>{`
-        @page { size: A4; margin: 0; }
-        @media print {
-          html, body { margin: 0; background: #fff; }
-          .no-print { display: none !important; }
-        }
-      `}</style>
-
+    <div className="min-h-screen bg-slate-200 print:min-h-0 print:bg-white">
       <div className="no-print flex flex-wrap items-center justify-center gap-3 px-4 py-4 sm:justify-between">
         <Link
           href="/profile"
@@ -115,11 +107,7 @@ export default function PrintPreviewPage() {
       </div>
 
       <div className="mx-auto flex w-full flex-col items-center gap-4 px-2 pb-10 print:block print:gap-0 print:px-0 print:pb-0">
-        <Page
-          background="/assets/Page_01.jpg"
-          first
-          className="print:break-after-page"
-        >
+        <Page background="/assets/Page_01.jpg" first>
           {textFields.map((field) => (
             <span
               key={field.key}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Noto_Serif_Bengali } from "next/font/google";
+import Navbar from "@/components/Navbar";
 import RegisterButton from "@/components/RegisterButton";
 import SignInForm from "@/components/SignInForm";
 
@@ -9,13 +10,6 @@ const bengali = Noto_Serif_Bengali({
   weight: ["400", "600", "700"],
   display: "swap",
 });
-
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "#about" },
-  { label: "Galary", href: "#episodes" },
-  { label: "Contact", href: "#contact" },
-];
 
 const noticeParagraphs = [
   "বাংলাদেশ টেলিভিশনের (বিটিভি) ফিল্ডভিত্তিক বিজ্ঞান বাছাই পর্বের “বিজ্ঞান: সাধারণ ও অসাধারণ” এর চলমান নিবন্ধন চলছে। অংশগ্রহণ ও শর্তাবলি জানতে নিচের নির্দেশনা ও নিয়মাবলি দেখুন। নির্ধারিত সময়ের মধ্যে নিবন্ধন সম্পন্ন করুন।",
@@ -59,38 +53,7 @@ const footerLinks = [
 export default function Home() {
   return (
     <div className={`${bengali.className} min-h-screen bg-slate-50 text-slate-900`}>
-      {/* Navigation */}
-      <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <Image
-              src="/assets/logo-1.png"
-              alt="বিজ্ঞান: সাধারণ ও অসাধারণ লোগো"
-              width={44}
-              height={44}
-              className="h-10 w-10 shrink-0 object-contain"
-            />
-            <span className="text-base font-bold leading-tight text-slate-900 sm:text-lg">
-              বিজ্ঞান: সাধারণ ও অসাধারণ
-            </span>
-          </Link>
-          <nav className="flex flex-wrap items-center gap-1 font-sans text-sm font-medium">
-            {navLinks.map((item, index) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={`rounded-md px-3 py-2 tracking-wide transition-colors ${
-                  index === 0
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </header>
+      <Navbar />
 
       <main>
         {/* Hero Banner */}
@@ -140,12 +103,6 @@ export default function Home() {
                   <RegisterButton className="shrink-0 whitespace-nowrap rounded-lg bg-emerald-500 px-3 py-2.5 text-xs font-bold text-white shadow-md transition-colors hover:bg-emerald-400 sm:px-6 sm:py-3 sm:text-base cursor-pointer">
                     Registration
                   </RegisterButton>
-                  <Link
-                    href="/shortlist"
-                    className="shrink-0 whitespace-nowrap rounded-lg border-2 border-white/80 bg-white/10 px-3 py-2.5 text-xs font-bold text-white backdrop-blur transition-colors hover:bg-white/20 sm:px-6 sm:py-3 sm:text-base"
-                  >
-                    শর্টলিস্ট দেখুন
-                  </Link>
                 </div>
 
                 {/* Right image: Ibrahim */}
@@ -245,12 +202,6 @@ export default function Home() {
               <RegisterButton className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 sm:text-base cursor-pointer">
                 Registration
               </RegisterButton>
-              <Link
-                href="/shortlist"
-                className="rounded-lg border border-emerald-600 bg-white px-5 py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition-colors hover:bg-emerald-100 sm:text-base"
-              >
-                শর্টলিস্ট দেখুন
-              </Link>
             </div>
           </div>
         </section>
